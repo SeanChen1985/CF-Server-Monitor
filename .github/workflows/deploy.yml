@@ -8,7 +8,9 @@ on:
       - '**.md'
       - '.gitignore'
       - 'LICENSE'
+      - '.github/workflows/auto-sync.yml'
   workflow_dispatch:
+  workflow_call:
 
 jobs:
   check:
@@ -18,7 +20,7 @@ jobs:
     steps:
       - id: decide
         run: |
-          if [ -n "$CF_ACCOUNT_ID" ] || [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+          if [ -n "$CF_ACCOUNT_ID" ] || [ "$EVENT_NAME" = "workflow_dispatch" ] || [ "$EVENT_NAME" = "workflow_call" ]; then
             echo "should_deploy=true" >> $GITHUB_OUTPUT
           else
             echo "should_deploy=false" >> $GITHUB_OUTPUT
@@ -94,6 +96,7 @@ jobs:
               printf 'API_USER_NAME = "%s"\n' "${API_USER_NAME}" >> wrangler.toml
             fi
             if [ -n "${CORS_ALLOWED_ORIGINS}" ]; then
+              printf 'CORS_ORIGINS_PLACEHOLDER\n' >/dev/null
               printf 'CORS_ALLOWED_ORIGINS = "%s"\n' "${CORS_ALLOWED_ORIGINS}" >> wrangler.toml
             fi
           fi
