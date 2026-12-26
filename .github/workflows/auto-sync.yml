@@ -27,7 +27,7 @@ jobs:
       should_deploy: ${{ steps.sync_code.outputs.should_deploy }}
     steps:
       - name: 📥 Checkout fork repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           ref: main
           fetch-depth: 0
